@@ -35,8 +35,9 @@ $wm_borders_unfocused: if($variant == 'light', darken($header_bg, 10%), darken($
 @define-color wm_icon_active_bg #{"" + $fg_color};
 
 // Titlebar
-@define-color titlebar_gradient_a #{"" + $header_bg};
-@define-color titlebar_gradient_b #{"" + $header_bg};
+// EasySur: expose the same gray vertical gradient to Granite/metacity.
+@define-color titlebar_gradient_a #{"" + $header_bg_top};
+@define-color titlebar_gradient_b #{"" + $header_bg_bottom};
 
 //
 // Budgie-desktop specific indicator colours

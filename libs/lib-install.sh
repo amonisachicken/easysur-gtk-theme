@@ -428,14 +428,14 @@ install_theemy() {
   local desktop_entry="[Desktop Entry]\n"
   desktop_entry+="Type=X-GNOME-Metatheme\n"
   desktop_entry+="Name=${name}${color}${opacity}${alt}${theme}${scheme}\n"
-  desktop_entry+="Comment=A MacOS BigSur like Gtk+ theme based on Elegant Design\n"
+  desktop_entry+="Comment=EasySur — a softer, macOS 10.1x-inspired WhiteSur fork\n"
   desktop_entry+="Encoding=UTF-8\n\n"
 
   desktop_entry+="[X-GNOME-Metatheme]\n"
   desktop_entry+="GtkTheme=${name}${color}${opacity}${alt}${theme}${scheme}\n"
   desktop_entry+="MetacityTheme=${name}${color}${opacity}${alt}${theme}${scheme}\n"
-  desktop_entry+="IconTheme=${name}${iconcolor}\n"
-  desktop_entry+="CursorTheme=WhiteSur-cursors\n"
+  # EasySur ships window controls only; do not point at an icon/cursor theme
+  # that is not part of this fork.
   desktop_entry+="ButtonLayout=close,minimize,maximize:menu\n"
 
   echo -e "${desktop_entry}" >                                                                "${TARGET_DIR}/index.theme"

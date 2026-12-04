@@ -135,20 +135,36 @@ $progress_color:                    $selected_bg_color;
 $drop_target_color:                 if($scheme == 'nord', $nord_color_orange, $theme_color_orange);
 
 // Headerbar colors
-$header_bg:                         if($variant == 'light', #ffffff, if($darker == 'true', #1e1e1e, #373737));
-$header_highlight:                  if($variant == 'dark', if($darker == 'true', #242424, #434343), #f5f5f5); // For metacity
-$header_fg:                         if($variant == 'light', #575757, #FDFDFD);
+// EasySur: macOS 10.1x-style gray titlebar.  The bar is built from a vertical
+// gradient instead of the flat white used by WhiteSur, so the top edge stays
+// airy while the bottom sits at a comfortable mid-gray.
+$header_bg:                         if($variant == 'light', #e6e6e6, if($darker == 'true', #1e1e1e, #373737));
+$header_highlight:                  if($variant == 'dark', if($darker == 'true', #242424, #434343), #ffffff); // For metacity
+$header_fg:                         if($variant == 'light', #3d3d3d, #FDFDFD);
+
+$header_bg_top:                     if($variant == 'light', #f4f4f4, if($darker == 'true', #262626, #414141));
+$header_bg_bottom:                  if($variant == 'light', #d9d9d9, if($darker == 'true', #171717, #2e2e2e));
+$header_bg_backdrop_top:            if($variant == 'light', #fafafa, if($darker == 'true', #222222, #3a3a3a));
+$header_bg_backdrop_bottom:         if($variant == 'light', #ececec, if($darker == 'true', #1b1b1b, #303030));
 
 @if $scheme == 'nord' {
-  $header_bg:                       if($variant == 'light', #fbfcfd, if($darker == 'true', #191c23, #2e3440));
-  $header_highlight:                if($variant == 'dark', if($darker == 'true', #1e222a, #383f4e), #f3f4f7); // For metacity
-  $header_fg:                       if($variant == 'light', #57647f, #f8f9fc);
+  $header_bg:                       if($variant == 'light', #e6e8ec, if($darker == 'true', #191c23, #2e3440));
+  $header_highlight:                if($variant == 'dark', if($darker == 'true', #1e222a, #383f4e), #ffffff); // For metacity
+  $header_fg:                       if($variant == 'light', #3d4452, #f8f9fc);
+
+  $header_bg_top:                   if($variant == 'light', #f4f6f9, if($darker == 'true', #20242c, #353c4a));
+  $header_bg_bottom:                if($variant == 'light', #d8dce3, if($darker == 'true', #16191f, #272d38));
+  $header_bg_backdrop_top:          if($variant == 'light', #fafbfd, if($darker == 'true', #1c2027, #303744));
+  $header_bg_backdrop_bottom:       if($variant == 'light', #eceef2, if($darker == 'true', #1a1d24, #2a303b));
 }
 
 $dark_header_bg:                    if($trans == 'true', rgba($base_color, 0.96), $base_color);
-$header_bg_backdrop:                if($variant == 'light', gtkmix(black, $header_bg, 2%), gtkmix(black, $header_bg, 1%));
-$header_border:                     if($variant == 'light', gtkmix(black, $header_bg, 12%), gtkmix(black, $header_bg, 75%));
-$header_border_backdrop:            if($variant == 'light', gtkmix(black, $header_bg, 8%), gtkmix(black, $header_bg, 45%));
+$header_bg_backdrop:                if($variant == 'light', #f1f1f1, if($darker == 'true', #1b1b1b, #343434));
+$header_border:                     if($variant == 'light', #b7b7b7, if($darker == 'true', #0d0d0d, #191919));
+$header_border_backdrop:            if($variant == 'light', #cfcfcf, if($darker == 'true', #141414, #232323));
+
+$header_bg_image:                   linear-gradient(to bottom, $header_bg_top 0%, $header_bg 55%, $header_bg_bottom 100%);
+$header_bg_backdrop_image:          linear-gradient(to bottom, $header_bg_backdrop_top 0%, $header_bg_backdrop 55%, $header_bg_backdrop_bottom 100%);
 
 // Sidebar colors
 $dark_sidebar_bg: white;

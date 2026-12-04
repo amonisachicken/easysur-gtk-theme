@@ -1,11 +1,102 @@
-<h1 align="center"> WhiteSur GTK Theme </h1>
-<p align="center"> <img src="https://github.com/vinceliuice/WhiteSur-gtk-theme/blob/pictures/pictures/macbook.png"/> </p>
+<h1 align="center"> EasySur GTK Theme </h1>
+
+<p align="center">
+  <a href="https://github.com/amonisachicken/easysur-gtk-theme/releases"><img src="https://img.shields.io/github/v/release/amonisachicken/easysur-gtk-theme?display_name=tag" alt="Release"/></a>
+  <a href="https://github.com/amonisachicken/easysur-gtk-theme/blob/main/LICENSE"><img src="https://img.shields.io/github/license/amonisachicken/easysur-gtk-theme" alt="License"/></a>
+</p>
 
 <br>
-<p align="center"> <b> A macOS like theme for Linux GTK Desktops </b> </p>
+<p align="center"> <b> A softer WhiteSur fork with a macOS 10.1x-style gray gradient titlebar </b> </p>
 <br>
 
-## Donate
+EasySur is a fork of [WhiteSur GTK Theme](https://github.com/vinceliuice/WhiteSur-gtk-theme).
+It keeps WhiteSur's macOS-inspired layout, buttons and app support, but replaces the
+flat, near-white Light titlebar with the gentle vertical gray gradient used by macOS
+10.10–10.14 (Yosemite through Mojave). The change is deliberately restrained: the
+content area stays bright and readable, while the titlebar no longer glares at you.
+
+> 中文简介：EasySur 是 WhiteSur 的 fork，保留其 macOS 风格布局与窗口按钮，主要把
+> 过白的 Light 标题栏改为 macOS 10.1x 风格的纵向灰色渐变，并修复了 Pantheon 下
+> 系统设置 / Pantheon Tweaks 的窗口按钮显示问题。支持 GTK 3/4、Cinnamon、Metacity 等。
+
+<p align="center">
+  <img src="docs/whitesur-vs-easysur.png" alt="WhiteSur-Light versus EasySur-Light titlebar"/>
+</p>
+
+## What EasySur changes
+
+| Area | WhiteSur Light | EasySur Light |
+|:--|:--|:--|
+| Titlebar | flat `#ffffff` | vertical gradient `#f4f4f4` → `#e6e6e6` → `#d9d9d9` |
+| Titlebar text | `#575757` | darker `#3d3d3d` for contrast on gray |
+| Titlebar border | ~`#e0e0e0` | `#b7b7b7`, a visible macOS-style lip |
+| Backdrop titlebar | almost white | softer `#fafafa` → `#f1f1f1` → `#ececec` |
+| Dark titlebar | flat `#373737` | subtle `#414141` → `#373737` → `#2e2e2e` |
+
+The gradient is implemented in the SCSS sources (`src/sass/_colors.scss`), not patched
+into generated CSS, so every variant and every screen size is built consistently.
+The Granite `@titlebar_gradient_a/b` colors and the Metacity 3 gradient are wired to
+the same palette.
+
+### Pantheon window controls fix
+
+Pantheon's **System Settings** and **Pantheon Tweaks** build their titlebars from
+`Gtk.CenterBox` + `Gtk.WindowControls` instead of a `Gtk.HeaderBar`. WhiteSur only
+styles `headerbar windowcontrols`, so those buttons fell back to Adwaita's white
+buttons and became nearly invisible on the light titlebar. EasySur now styles
+`windowcontrols` globally in GTK 4, while keeping the headerbar-specific rules intact,
+so close/minimize/maximize all render as traffic lights in those windows too.
+
+<p align="center">
+  <img src="docs/pantheon-buttons-before-after.png" alt="Before and after: Pantheon window controls"/>
+</p>
+
+<p align="center">
+  <img src="docs/pantheon-window-controls.png" alt="EasySur window controls in Pantheon System Settings"/>
+</p>
+
+## Install EasySur
+
+```bash
+# Light + Dark, normal opacity, into the per-user theme directory
+./install.sh -d "$HOME/.local/share/themes" -n EasySur -c light -c dark -o normal
+
+# Or only the Light theme
+./install.sh -d "$HOME/.local/share/themes" -n EasySur -c light -o normal
+```
+
+Then select **EasySur-Light** in your desktop's appearance settings. GTK 3 apps and
+Pantheon/Gala, Cinnamon, XFCE (GTK part), MATE and Budgie pick it up directly. GTK 4
+apps that use libadwaita ignore GTK themes by design; use WhiteSur's `-l` option or
+the included `tweaks.sh` if you want to theme those separately.
+
+### Install from a release
+
+Download `EasySur-v1.1.0-themes.tar.xz` from the
+[releases page](https://github.com/amonisachicken/easysur-gtk-theme/releases), then:
+
+```bash
+mkdir -p "$HOME/.local/share/themes"
+tar -xJf EasySur-v1.1.0-themes.tar.xz -C "$HOME/.local/share/themes"
+```
+
+The archive contains the pre-built `EasySur-Light` and `EasySur-Dark` themes, so
+`sassc` is only needed when building from source.
+
+### Notes on scope
+
+- This fork is based on upstream commit `d578265` and is distributed under the MIT
+  license, the same license as WhiteSur. See `COPYING`.
+- The XFWM4 window-decoration PNGs still use the upstream white assets; EasySur's
+  gradient is applied to GTK 3/4, Granite and Metacity. If you use XFCE's own
+  window manager, the GTK client-side headerbars are styled, but the XFWM4 titlebar
+  is not re-rendered yet.
+- EasySur does not ship icons or cursors, and its `index.theme` no longer forces
+  an icon/cursor theme that may not be installed; pair it with WhiteSur's icon theme
+  if you want the complete look.
+- Upstream's installer and tweaks are kept intact, so all WhiteSur options still work.
+
+## Donate to the original author
 
 If you like my project, you can buy me a coffee, many thanks ❤️ !
 
@@ -67,7 +158,7 @@ OPTIONS:
    Set destination directory. Default is '/home/[USER_NAME]/.themes'
 
   -n, --name NAME
-   Set theme name. Default is 'WhiteSur'
+   Set theme name. Default is 'EasySur'
 
   -o, --opacity [normal|solid]
    Set theme opacity variants. Repeatable. Default is all variants

@@ -1498,12 +1498,14 @@ headerbar {
   padding: 0 8px;
   color: $header_fg;
   background-color: $header_bg;
+  background-image: $header_bg_image;
   border-bottom: 1px solid $header_border;
 
   &:backdrop {
     transition: $backdrop_transition;
     color: transparentize($header_fg, 0.3);
     background-color: $header_bg_backdrop;
+    background-image: $header_bg_backdrop_image;
     border-bottom: 1px solid $header_border_backdrop;
   }
 

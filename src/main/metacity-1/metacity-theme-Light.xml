@@ -1,20 +1,20 @@
 <?xml version="1.0"?>
 <metacity_theme>
 <info>
-	<name>WhiteSur</name>
+	<name>EasySur</name>
 	<author>Vince Liuice</author>
 	<copyright>GPL-3.0+</copyright>
 	<date>2018.01.12</date>
-	<description>WhiteSur Metacity Theme</description>
+	<description>EasySur Metacity Theme</description>
 </info>
 
 <!-- CONSTANTS -->
-<constant name="C_titlebar" value="#939393" />
-<constant name="C_titlebar_unfocused" value="#939393" />
-<constant name="C_border_focused" value="#939393" />
-<constant name="C_border_unfocused" value="#939393" />
-<constant name="C_title_focused" value="#333333" />
-<constant name="C_title_unfocused" value="#555555" />
+<constant name="C_titlebar" value="#e6e6e6" />
+<constant name="C_titlebar_unfocused" value="#f1f1f1" />
+<constant name="C_border_focused" value="#b7b7b7" />
+<constant name="C_border_unfocused" value="#cfcfcf" />
+<constant name="C_title_focused" value="#3d3d3d" />
+<constant name="C_title_unfocused" value="#777777" />
 
 <constant name="C_wm_button_background" value="#333333" />
 <constant name="C_wm_button_foreground" value="#333333" />
