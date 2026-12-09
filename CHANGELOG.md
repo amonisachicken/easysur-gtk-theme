@@ -41,3 +41,17 @@ by vinceliuice and contributors (MIT).
 
 - XFCE/XFWM4 decoration work is explicitly deferred to a separate
   `easysur-xfce-theme` repository.
+
+## v1.2.1 — 2026-12-09
+
+### Added
+
+- Link to the companion
+  [EasySur XFCE Theme](https://github.com/amonisachicken/easysur-xfce-theme)
+  repository, which ports EasySur to XFCE with gradient XFWM4 decorations,
+  XFCE panel contrast fixes and xfce4-terminal color schemes.
+
+### Changed
+
+- The XFCE row in the desktop-support table now points at the companion
+  repository instead of describing XFWM4 support as planned.

@@ -62,7 +62,7 @@ so close/minimize/maximize all render as traffic lights in those windows too.
 | **Pantheon** | GTK 3/4 | GTK headerbars + Gala | Supported; custom `Gtk.WindowControls` fixed |
 | **MATE** | GTK 3 | Marco / Metacity theme | Supported and tested with Marco 1.29 |
 | **Cinnamon** | GTK 3/4 | Muffin / Metacity theme | Supported; uses the same Metacity theme |
-| **XFCE** | GTK 3 | XFWM4 (separate PNG assets) | GTK apps work; XFWM4 decorations are planned for a separate `easysur-xfce-theme` repository |
+| **XFCE** | GTK 3 | XFWM4 (separate PNG assets) | Supported; gradient XFWM4 decorations live in the companion [EasySur XFCE Theme](https://github.com/amonisachicken/easysur-xfce-theme) |
 | **GNOME** | GTK 3/4 | GTK headerbars | Inherited from WhiteSur; libadwaita apps need extra setup |
 
 ### MATE
@@ -90,6 +90,22 @@ gsettings set org.cinnamon.desktop.wm.preferences theme 'EasySur-Light'
 Cinnamon's Muffin window manager reads the same Metacity theme as MATE, so the
 titlebar gradient and traffic-light buttons are shared. Cinnamon's panel and menu
 keep their native layout; EasySur only supplies the GTK and window-frame styling.
+
+### XFCE
+
+XFCE decorates non-CSD windows with XFWM4, which uses its own PNG artwork rather
+than the GTK/Metacity theme. This repository still carries upstream WhiteSur's
+flat white XFWM4 images. For the EasySur gradient titlebar, panel contrast fixes
+and xfce4-terminal palettes, use the companion XFCE port:
+
+```bash
+git clone https://github.com/amonisachicken/easysur-xfce-theme.git
+cd easysur-xfce-theme
+./install.sh -c light -c dark --apply
+```
+
+It installs `EasySur-Light` / `EasySur-Dark` with both GTK and XFWM4 parts, so a
+single selection in XFCE Settings → Appearance and Window Manager covers both.
 
 ## Install EasySur
 
@@ -123,9 +139,11 @@ The archive contains the pre-built `EasySur-Light` and `EasySur-Dark` themes, so
 
 - This fork is based on upstream commit `d578265` and is distributed under the MIT
   license, the same license as WhiteSur. See `COPYING`.
-- The XFWM4 window-decoration PNGs still use the upstream white assets; EasySur's
-  gradient is applied to GTK 3/4, Granite and Metacity. XFCE/XFWM4 window decorations
-  are planned for a separate `easysur-xfce-theme` repository rather than this one.
+- The XFWM4 window-decoration PNGs in this repository still use the upstream
+  white assets. The EasySur gradient for XFWM4, plus the XFCE panel and terminal
+  integration, lives in the companion
+  [EasySur XFCE Theme](https://github.com/amonisachicken/easysur-xfce-theme)
+  repository.
 - EasySur does not ship icons or cursors, and its `index.theme` no longer forces
   an icon/cursor theme that may not be installed; pair it with WhiteSur's icon theme
   if you want the complete look.
