@@ -25,3 +25,19 @@ First public release.
 
 Based on [WhiteSur GTK Theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)
 by vinceliuice and contributors (MIT).
+
+## v1.2.0 — 2026-12-09
+
+### Added
+
+- MATE support: gradient definitions for the Metacity 1 theme used by Marco,
+  in addition to the existing Metacity 3 gradient.
+- Cinnamon support: the Muffin window frame uses the same Metacity 3 theme;
+  documented GTK and window-border setup.
+- MATE/Cinnamon installation commands and a MATE Caja screenshot.
+- Metacity 3 attached/dialog backgrounds now use the same gradient.
+
+### Changed
+
+- XFCE/XFWM4 decoration work is explicitly deferred to a separate
+  `easysur-xfce-theme` repository.

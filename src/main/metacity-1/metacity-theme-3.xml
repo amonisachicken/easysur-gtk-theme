@@ -134,7 +134,10 @@
 
 <!-- ::: WINDOW DECORATIONS ::: -->
 <draw_ops name="entire_background_focused">
-	<rectangle color="C_titlebar_gradient_b" x="0" y="0" width="width" height="height" filled="true" />
+	<gradient type="vertical" x="0" y="0" width="width" height="height">
+	<color value="C_titlebar_gradient_a" />
+	<color value="C_titlebar_gradient_b" />
+	</gradient>
 </draw_ops>
 
 <draw_ops name="entire_background_unfocused">

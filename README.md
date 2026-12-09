@@ -55,6 +55,42 @@ so close/minimize/maximize all render as traffic lights in those windows too.
   <img src="docs/pantheon-window-controls.png" alt="EasySur window controls in Pantheon System Settings"/>
 </p>
 
+## Desktop support
+
+| Desktop | GTK apps | Window decorations | Status |
+|:--|:--|:--|:--|
+| **Pantheon** | GTK 3/4 | GTK headerbars + Gala | Supported; custom `Gtk.WindowControls` fixed |
+| **MATE** | GTK 3 | Marco / Metacity theme | Supported and tested with Marco 1.29 |
+| **Cinnamon** | GTK 3/4 | Muffin / Metacity theme | Supported; uses the same Metacity theme |
+| **XFCE** | GTK 3 | XFWM4 (separate PNG assets) | GTK apps work; XFWM4 decorations are planned for a separate `easysur-xfce-theme` repository |
+| **GNOME** | GTK 3/4 | GTK headerbars | Inherited from WhiteSur; libadwaita apps need extra setup |
+
+### MATE
+
+```bash
+gsettings set org.mate.interface gtk-theme 'EasySur-Light'
+gsettings set org.mate.Marco.general theme 'EasySur-Light'
+```
+
+MATE's window frame comes from Marco, which reads the Metacity theme. EasySur ships
+gradient definitions for both the Metacity 1 and Metacity 3 formats, so older and
+newer Marco releases get the same gray titlebar.
+
+<p align="center">
+  <img src="docs/mate-caja.png" alt="EasySur in MATE Caja"/>
+</p>
+
+### Cinnamon
+
+```bash
+gsettings set org.cinnamon.desktop.interface gtk-theme 'EasySur-Light'
+gsettings set org.cinnamon.desktop.wm.preferences theme 'EasySur-Light'
+```
+
+Cinnamon's Muffin window manager reads the same Metacity theme as MATE, so the
+titlebar gradient and traffic-light buttons are shared. Cinnamon's panel and menu
+keep their native layout; EasySur only supplies the GTK and window-frame styling.
+
 ## Install EasySur
 
 ```bash
@@ -72,12 +108,12 @@ the included `tweaks.sh` if you want to theme those separately.
 
 ### Install from a release
 
-Download `EasySur-v1.1.0-themes.tar.xz` from the
+Download `EasySur-v1.2.0-themes.tar.xz` from the
 [releases page](https://github.com/amonisachicken/easysur-gtk-theme/releases), then:
 
 ```bash
 mkdir -p "$HOME/.local/share/themes"
-tar -xJf EasySur-v1.1.0-themes.tar.xz -C "$HOME/.local/share/themes"
+tar -xJf EasySur-v1.2.0-themes.tar.xz -C "$HOME/.local/share/themes"
 ```
 
 The archive contains the pre-built `EasySur-Light` and `EasySur-Dark` themes, so
@@ -88,9 +124,8 @@ The archive contains the pre-built `EasySur-Light` and `EasySur-Dark` themes, so
 - This fork is based on upstream commit `d578265` and is distributed under the MIT
   license, the same license as WhiteSur. See `COPYING`.
 - The XFWM4 window-decoration PNGs still use the upstream white assets; EasySur's
-  gradient is applied to GTK 3/4, Granite and Metacity. If you use XFCE's own
-  window manager, the GTK client-side headerbars are styled, but the XFWM4 titlebar
-  is not re-rendered yet.
+  gradient is applied to GTK 3/4, Granite and Metacity. XFCE/XFWM4 window decorations
+  are planned for a separate `easysur-xfce-theme` repository rather than this one.
 - EasySur does not ship icons or cursors, and its `index.theme` no longer forces
   an icon/cursor theme that may not be installed; pair it with WhiteSur's icon theme
   if you want the complete look.
