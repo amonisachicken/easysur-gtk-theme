@@ -124,12 +124,12 @@ the included `tweaks.sh` if you want to theme those separately.
 
 ### Install from a release
 
-Download `EasySur-v1.2.0-themes.tar.xz` from the
+Download `EasySur-v1.2.1-themes.tar.xz` from the
 [releases page](https://github.com/amonisachicken/easysur-gtk-theme/releases), then:
 
 ```bash
 mkdir -p "$HOME/.local/share/themes"
-tar -xJf EasySur-v1.2.0-themes.tar.xz -C "$HOME/.local/share/themes"
+tar -xJf EasySur-v1.2.1-themes.tar.xz -C "$HOME/.local/share/themes"
 ```
 
 The archive contains the pre-built `EasySur-Light` and `EasySur-Dark` themes, so

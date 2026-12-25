@@ -42,7 +42,7 @@ by vinceliuice and contributors (MIT).
 - XFCE/XFWM4 decoration work is explicitly deferred to a separate
   `easysur-xfce-theme` repository.
 
-## v1.2.1 — 2026-12-09
+## v1.2.1 — 2026-12-26
 
 ### Added
 
