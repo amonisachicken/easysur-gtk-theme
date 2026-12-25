@@ -55,3 +55,11 @@ by vinceliuice and contributors (MIT).
 
 - The XFCE row in the desktop-support table now points at the companion
   repository instead of describing XFWM4 support as planned.
+
+### Fixed
+
+- Metacity 3: `metacity-theme-3.xml` now draws the titlebar gradient with the
+  full titlebar height (`height`) instead of the title text height
+  (`title_height`). Marco 1.26+ prefers metacity-theme-3.xml, so the gradient
+  previously rendered only across the top ~16 px of the titlebar, leaving the
+  lower half flat.

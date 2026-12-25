@@ -145,7 +145,7 @@
 </draw_ops>
 
 <draw_ops name="titlebar_fill_focused">
-	<gradient type="vertical" x="0" y="0" width="width" height="title_height">
+	<gradient type="vertical" x="0" y="0" width="width" height="height">
 	<color value="C_titlebar_gradient_a" />
 	<color value="C_titlebar_gradient_b" />
 	</gradient>
@@ -156,7 +156,7 @@
 </draw_ops>
 
 <draw_ops name="titlebar_fill_unfocused">
-	<gradient type="vertical" x="0" y="0" width="width" height="title_height">
+	<gradient type="vertical" x="0" y="0" width="width" height="height">
 	<color value="C_titlebar_gradient_a" />
 	<color value="C_titlebar_gradient_b" />
 	</gradient>
